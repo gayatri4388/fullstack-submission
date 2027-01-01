@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { getBlogs } from "../services/blogs"
 
 export default function BlogsPage() {
@@ -7,7 +8,7 @@ export default function BlogsPage() {
       <ul data-testid="blogs-list">
         {getBlogs().map((blog) => (
           <li key={blog.id}>
-            {blog.title} by {blog.author}, {blog.url}, likes: {blog.likes}
+            <Link href={`/blogs/${blog.id}`} className="underline">{blog.title}</Link> by {blog.author}
           </li>
         ))}
       </ul>
