@@ -3,7 +3,7 @@ const blogs = [
   { id: 2, title: "Learning React", author: "Gayathri", url: "https://react.dev", likes: 5 },
 ]
 
-export const getBlogs = () => blogs
+export const getBlogs = () => [...blogs].sort((a, b) => b.likes - a.likes)
 
 export const addBlog = (title: string, author: string, url: string) => {
   blogs.push({ id: blogs.length + 1, title, author, url, likes: 0 })
