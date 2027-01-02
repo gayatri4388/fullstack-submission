@@ -1,17 +1,18 @@
-const blogs = [
-  { id: 1, title: "Learning Next.js", author: "Gayathri", url: "https://nextjs.org", likes: 3 },
-  { id: 2, title: "Learning React", author: "Gayathri", url: "https://react.dev", likes: 5 },
-]
+import { desc, eq, sql } from "drizzle-orm"
+import { db } from "../../db"
+import { blogs } from "../../db/schema"
 
-export const getBlogs = () => [...blogs].sort((a, b) => b.likes - a.likes)
+export const getBlogs = () => db.select().from(blogs).orderBy(desc(blogs.likes))
 
-export const addBlog = (title: string, author: string, url: string) => {
-  blogs.push({ id: blogs.length + 1, title, author, url, likes: 0 })
+export const getBlogById = async (id: number) => {
+  const result = await db.select().from(blogs).where(eq(blogs.id, id))
+  return result[0]
 }
 
-export const getBlogById = (id: number) => blogs.find((b) => b.id === id)
+export const addBlog = async (title: string, author: string, url: string) => {
+  await db.insert(blogs).values({ title, author, url })
+}
 
-export const addLike = (id: number) => {
-  const blog = blogs.find((b) => b.id === id)
-  if (blog) blog.likes += 1
+export const addLike = async (id: number) => {
+  await db.update(blogs).set({ likes: sql`${blogs.likes} + 1` }).where(eq(blogs.id, id))
 }

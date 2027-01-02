@@ -5,7 +5,7 @@ import { redirect } from "next/navigation"
 import { addBlog, addLike } from "../services/blogs"
 
 export async function createBlog(formData: FormData) {
-  addBlog(
+  await addBlog(
     formData.get("title") as string,
     formData.get("author") as string,
     formData.get("url") as string
@@ -16,7 +16,7 @@ export async function createBlog(formData: FormData) {
 
 export async function likeBlog(formData: FormData) {
   const id = Number(formData.get("id"))
-  addLike(id)
+  await addLike(id)
   revalidatePath(`/blogs/${id}`)
   revalidatePath("/blogs")
 }
