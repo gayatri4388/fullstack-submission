@@ -1,4 +1,6 @@
 import { drizzle } from "drizzle-orm/node-postgres"
 import * as schema from "./schema"
 
-export const db = drizzle(process.env.DATABASE_URL!, { schema })
+const url = process.env.DATABASE_URL!.replace("sslmode=require", "sslmode=verify-full")
+
+export const db = drizzle(url, { schema })
