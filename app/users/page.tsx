@@ -10,7 +10,7 @@ export default async function UsersPage() {
       <h2>Users</h2>
       <ul>
         {users.map((user) => (
-          <li key={user.id}>{user.name} ({user.username})</li>
+          <li key={user.id}><a href={`/users/${user.id}`} className="underline">{user.name}</a> ({user.username})</li>
         ))}
       </ul>
     </div>

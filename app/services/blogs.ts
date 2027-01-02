@@ -1,6 +1,6 @@
 import { desc, eq, sql } from "drizzle-orm"
 import { db } from "../../db"
-import { blogs } from "../../db/schema"
+import { blogs, users } from "../../db/schema"
 
 export const getBlogs = () => db.select().from(blogs).orderBy(desc(blogs.likes))
 
@@ -10,7 +10,7 @@ export const getBlogById = async (id: number) => {
 }
 
 export const addBlog = async (title: string, author: string, url: string) => {
-  await db.insert(blogs).values({ title, author, url })
+  await db.insert(blogs).values({ title, author, url, userId: (await db.select().from(users).limit(1))[0]?.id })
 }
 
 export const addLike = async (id: number) => {
